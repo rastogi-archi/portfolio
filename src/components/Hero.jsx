@@ -1,65 +1,126 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+} from 'lucide-react';
 
 const Hero = () => {
-    return (
-        <section className="relative bg-gradient-to-r from-[#01504d] to-[#2a9776] text-white py-10 overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:py-10 sm:px-6 lg:px-8 flex flex-col-reverse gap-5 sm:flex-row lg:items-center lg:justify-between">
-                {/* Text Content */}
-                <motion.div 
-                    initial={{ opacity: 0, y: 50 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    transition={{ duration: 1 }}
-                    className="text-center lg:text-left lg:w-1/2"
-                >
-                    <h1 className="text-3xl md:text-4xl lg:text-6xl font-extrabold leading-tight">
-                        Hi, I'm <span className="text-[#012322]">Archi Rastogi</span>
-                        <br />
-                        Creative Developer & Innovator
-                    </h1>
-                    <p className="mt-6 text-base sm:text-lg text-gray-200 max-w-xl mx-auto lg:mx-0">
-                        Crafting immersive digital experiences that blend creativity and technology. Let's build the future together.
-                    </p>
+  return (
+    <section className="relative overflow-hidden bg-[#071426] py-16 md:py-24">
 
-                    {/* CTA Buttons */}
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.8 }} 
-                        animate={{ opacity: 1, scale: 1 }} 
-                        transition={{ duration: 0.8, delay: 0.5 }}
-                        className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4"
-                    >
-                        <Link
-                            to="/projects"
-                            className="bg-[#012322] text-white py-3 px-8 rounded-full font-semibold text-center"
-                        >
-                            View Projects
-                        </Link>
-                        <Link
-                            to="/contact"
-                            className="border border-white py-3 px-8 rounded-full font-semibold text-center hover:bg-white hover:text-black transition"
-                        >
-                            Contact Me
-                        </Link>
-                    </motion.div>
-                </motion.div>
+      {/* Background glow */}
 
-                {/* Hero Image */}
-                <motion.div 
-                    initial={{ opacity: 0, scale: 0.8 }} 
-                    animate={{ opacity: 1, scale: 1 }} 
-                    transition={{ duration: 1, delay: 0.8 }}
-                    className="mt-10 lg:mt-0 lg:w-1/2 flex justify-center lg:justify-end"
-                >
-                    <img
-                        src="archi_image.jpg"
-                        alt="archi"
-                        className="rounded-full w-full max-w-xs sm:max-w-sm md:max-w-md"
-                    />
-                </motion.div>
-            </div>
-        </section>
-    );
+      <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.25fr_0.85fr]">
+
+        {/* Hero content */}
+
+        <div>
+
+          <h1 className="mt-7 text-5xl font-bold leading-none tracking-tight sm:text-7xl lg:text-8xl">
+            Hi, I'm
+
+            <span className="mt-2 block bg-gradient-to-r from-blue-300 via-blue-400 to-sky-300 bg-clip-text text-transparent">
+              Archi
+              <br />
+              Rastogi.
+            </span>
+          </h1>
+
+          <h2 className="mt-6 text-xl font-semibold text-blue-100 md:text-2xl">
+            Software Engineer · Full Stack & AI
+          </h2>
+
+          <p className="mt-5 max-w-xl leading-8 text-[#a8bdd7]">
+            I build scalable full-stack applications,
+            integrate LLM-powered features and work with
+            modern cloud technologies and DevOps workflows
+            to create meaningful digital experiences.
+          </p>
+
+          {/* Action buttons */}
+
+          <div className="mt-8 flex flex-wrap gap-3">
+
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-400 px-5 py-3 text-sm font-semibold text-[#071426] transition hover:-translate-y-1 hover:bg-blue-300"
+            >
+              Explore my work
+              <ArrowUpRight size={18} />
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#23415f] px-5 py-3 text-sm font-semibold transition hover:-translate-y-1 hover:border-blue-300"
+            >
+              Get in touch
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/archi_resume.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-xl border border-blue-400/40 px-5 py-3 text-sm font-semibold text-blue-300 transition hover:bg-blue-400/10"
+            >
+              <Download size={18} />
+              Resume
+            </a>
+
+          </div>
+
+          {/* Social links */}
+
+          <div className="mt-8 flex gap-4">
+
+            <a
+              href="https://github.com/rastogi-archi"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="rounded-xl border border-[#23415f] p-3 text-blue-200 transition hover:border-blue-300 hover:bg-blue-400/10"
+            >
+              <Github size={21} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/archi-rastogi"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="rounded-xl border border-[#23415f] p-3 text-blue-200 transition hover:border-blue-300 hover:bg-blue-400/10"
+            >
+              <Linkedin size={21} />
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* Profile image without box */}
+
+        <div className="relative isolate mx-auto flex w-full max-w-md items-center justify-center">
+
+          {/* Soft blue glow behind image */}
+
+          <div className="pointer-events-none absolute -z-10 h-[80%] w-[80%] rounded-full bg-blue-500/20 blur-[90px]" />
+
+          <img
+            src="/archi_professional.png"
+            alt="Archi Rastogi"
+            className="relative h-auto w-full max-w-[420px] object-contain drop-shadow-[0_15px_35px_rgba(37,99,235,0.2)] transition-transform duration-700 motion-safe:hover:scale-105"
+          />
+
+        </div>
+
+      </div>
+
+    </section>
+  );
 };
 
 export default Hero;
